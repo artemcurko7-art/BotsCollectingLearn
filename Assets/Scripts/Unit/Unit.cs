@@ -11,6 +11,7 @@ public class Unit : MonoBehaviour
     private Vector3 _target;
     private Vector3 _positionBase;
     private bool _isReached;
+    private bool _canTakeResource;
 
     public bool IsBusy { get; private set; }
 
@@ -26,12 +27,13 @@ public class Unit : MonoBehaviour
     {
         if (other.transform.TryGetComponent<Resource>(out Resource resource))
         {
-            if (CanTakeResource())
+            if (_canTakeResource == false)
             {
                 _resource = resource;
                 _resource.transform.parent = _takePoint.transform.parent;
                 _resource.GetComponent<Collider>().enabled = false;
                 _isReached = true;
+                _canTakeResource = true;
             }
         }
     }
@@ -47,19 +49,9 @@ public class Unit : MonoBehaviour
     {
         IsBusy = false;
         _isReached = false;
+        _canTakeResource = false;
     }
 
     public Resource GiveResource() =>
         _resource;
-
-    private bool CanTakeResource()
-    {
-        for (int i = 0; i < transform.childCount; i++)
-        {
-            if (transform.GetChild(i).TryGetComponent<Resource>(out Resource resource))
-                return false;
-        }
-
-        return true;
-    }
 }
