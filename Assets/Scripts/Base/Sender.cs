@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 
 public class Sender : MonoBehaviour
 {
-    public event Action<List<Resource>> Changed;
+    public event Action<List<Resource>> ScanningResourcesChanged;
 
     public IEnumerator Send(ServiceResources serviceResources, Scanning scanning, List<Unit> units, float delaySendUnits)
     {
@@ -19,7 +19,7 @@ public class Sender : MonoBehaviour
             yield return wait;
 
             foundResources = scanning.GetFoundResources();
-            Changed?.Invoke(foundResources);
+            ScanningResourcesChanged?.Invoke(foundResources);
 
             if (foundResources.Count > 0)
             {
