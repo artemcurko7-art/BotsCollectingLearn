@@ -12,10 +12,10 @@ public class ServiceResources : MonoBehaviour
     public List<Resource> BusyResources => _busyResources.ToList();
 
     private void OnEnable() =>
-        _sender.Changed += ChangeAmountResources;
+        _sender.ScanningResourcesChanged += ChangeAmountResources;
 
     private void OnDisable() =>
-        _sender.Changed -= ChangeAmountResources;
+        _sender.ScanningResourcesChanged -= ChangeAmountResources;
 
     private void ChangeAmountResources(List<Resource> resources) =>
         _resources = resources;
